@@ -458,14 +458,10 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
   .tiles{gap:20px}
   .tile{height:170px;border-radius:20px;padding:10px 12px 12px}
   .tile-t strong{font-size:18px}.tile-t em{font-size:15px}
-  .essrow{grid-template-columns:repeat(6,1fr);gap:16px;align-items:stretch}
-  .essrow>section{display:contents}
-  .es1 .sec-row{grid-column:1/5;grid-row:1;align-self:end}
-  .es2 .sec{grid-column:5/7;grid-row:1;align-self:end}
-  .es1 .grid,.es2 .grid{display:contents}
-  .essrow .pcard{grid-row:2;height:100%}
-  .essrow .grid{margin-top:0}
-  .essrow .pcard:nth-of-type(n){margin:0}
+  .essrow{grid-template-columns:repeat(6,1fr);gap:16px;align-items:end}
+  .essrow .es1{grid-column:1/5}.essrow .es2-h{display:block;grid-column:5/7;margin:0}
+  .essrow .grid.six{grid-column:1/-1;grid-template-columns:repeat(6,1fr);gap:16px;margin:0;overflow:visible}
+  .essrow .pcard{height:100%}
   .d-only{display:block}
   .pc-link .art{aspect-ratio:1.55/1}
   .segbox.has-img{grid-template-columns:1fr 380px;align-items:center;padding:16px 16px 16px 26px}
@@ -596,6 +592,16 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
 .av{overflow:hidden}.av img,.m-face img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .pcard{grid-template-rows:1fr auto;align-content:stretch}.pcard .pc-foot{align-self:end}
 @media (min-width:600px){.pcard.d-only{display:grid}}
+
+.essrow .es2-h{display:none}
+@media (max-width:899px){
+  .essrow{display:block}
+  .essrow .grid.six{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:12px -18px 0;padding:2px 18px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .essrow .grid.six::-webkit-scrollbar{display:none}
+  .essrow .grid.six .pcard{flex:0 0 52%;max-width:210px;scroll-snap-align:start}
+}
+@media (min-width:900px){.essrow .es2-h{display:block}}
+.home>*,.essrow{min-width:0}
 
 </style>
 </head>
@@ -948,8 +954,8 @@ V.home = () => {
     <div class="hero-img"><img class="hero-m" src="${IMG[`seg-femme.jpg`]}" alt="" decoding="async"><img class="hero-d" src="${IMG[`brume.jpg`]}" alt="Collection Amna Douceur" decoding="async"></div>
     <div class="cta-card"><h2>Et si on parlait de vos cheveux ?</h2><p>2 minutes pour une routine adaptée.<br>Diagnostic gratuit · 0 F CFA</p>${btn('Faire mon diagnostic', 'data-go="diag"', 'primary')}</div></section>
     <section><h2 class="sec">Pour toute la famille</h2><div class="tiles">${tile()}</div></section>
-    <div class="essrow"><section class="es1"><div class="sec-row"><h2 class="sec">Vos essentiels</h2><a class="link" href="#shop">Tout voir →</a></div><div class="grid">${['karite', 'baobab', 'nere', 'serum'].map((i, n) => card(BY_ID[i]).replace('class="pcard"', n > 1 ? 'class="pcard d-only"' : 'class="pcard"')).join('')}</div></section>
-    <section class="es2"><h2 class="sec">À découvrir aussi</h2><div class="grid">${HOME_DISCOVER.map(i => card(BY_ID[i])).join('')}</div></section></div>
+    <section class="essrow"><div class="sec-row es1"><h2 class="sec">Vos essentiels</h2><a class="link" href="#shop">Tout voir →</a></div><h2 class="sec es2-h">À découvrir aussi</h2>
+    <div class="grid six" role="list" aria-label="Sélection naturelle">${[...['karite', 'baobab', 'nere', 'serum'], ...HOME_DISCOVER].map(i => card(BY_ID[i])).join('')}</div></section>
     <a class="wide-link" href="#favorites">${icon('heart')}<span>Retrouver mes favoris${fav}</span>${icon('chev')}</a>
     <p class="trust">Dakar &amp; environs · Paiements locaux sécurisés</p></div>`;
 };

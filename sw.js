@@ -5,11 +5,8 @@
    Pour forcer une mise à jour chez tout le monde, changer VERSION ci-dessous. */
 const VERSION = 'amna-douceur-v1';
 const CORE = [
-  './', 'index.html', 'styles.css', 'data.js', 'app.js', 'pwa.js', 'manifest.webmanifest',
-  'assets/fonts/montserrat.woff2', 'assets/fonts/inter-regular.woff2', 'assets/fonts/inter-medium.woff2',
-  'assets/fonts/inter-semibold.woff2', 'assets/fonts/logo.woff2',
-  'assets/img/logo.png', 'assets/img/seg-femme.jpg',
-  'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/apple-touch-icon.png'
+  './', 'index.html', 'manifest.webmanifest',
+  'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png'
 ];
 const NETWORK_TIMEOUT = 3000;
 
@@ -55,6 +52,6 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, 'index.html')); return; }
-  if (/\/assets\//.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
+  if (/\.(?:png|jpg|woff2)$/.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
   if (/\.(?:html|css|js|webmanifest)$/.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
 });

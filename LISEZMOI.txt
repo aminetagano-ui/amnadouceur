@@ -1,0 +1,21 @@
+AMNA DOUCEUR — version "tout dans un seul fichier"
+
+Les images, les polices et les favicons sont DANS index.html.
+Aucun dossier à envoyer : tout est à plat.
+
+FICHIERS A ENVOYER SUR GITHUB (à la racine du dépôt, pas dans un sous-dossier) :
+  index.html            <- le site complet (obligatoire)
+  manifest.webmanifest  <- nom et icônes de l'application installable
+  sw.js                 <- mode hors connexion
+  icon-192.png, icon-512.png, maskable-512.png, apple-touch-icon.png  <- icônes d'installation
+  404.html, .nojekyll   <- réglages GitHub Pages
+
+Si vous n'envoyez que index.html, le site s'affiche quand même avec toutes ses images.
+Seule l'installation comme application et le mode hors connexion ont besoin des autres fichiers.
+
+PUBLIER : GitHub > Settings > Pages > Deploy from a branch > main > / (root).
+
+MODIFIER LE SITE PLUS TARD : changer VERSION dans sw.js (ex. amna-douceur-v2)
+pour que les téléphones qui ont déjà installé l'application reçoivent la nouvelle version.
+
+Mode présentation : code de vérification fictif 472000, paiements simulés, rien n'est envoyé.

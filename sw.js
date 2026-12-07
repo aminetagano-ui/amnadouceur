@@ -3,7 +3,7 @@
    - Polices, images, icônes : cache d'abord, puis mises en cache à la première visite
    - Hors connexion : l'application s'ouvre et reste utilisable
    Pour forcer une mise à jour chez tout le monde, changer VERSION ci-dessous. */
-const VERSION = 'amna-douceur-v5';
+const VERSION = 'amna-douceur-v3';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png'
